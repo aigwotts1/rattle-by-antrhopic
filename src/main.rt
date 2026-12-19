@@ -1,0 +1,22 @@
+// A u8 can hold values from 0 to 255.
+#[total] // This function promises to finish without panicking.
+fn add_one(number: u8) -> u8
+    // The caller must prove this before calling: adding 1 will fit in a u8.
+    requires { number < 255 }
+    // The function must prove this result is exactly one more than the input.
+    // `≡` means mathematical equality; `result` is the returned value.
+    ensures { result ≡ number + 1 }
+{
+    number + 1
+}
+
+// Printing is an effect, so main needs permission to perform IO.
+#[unconfined]
+fn main() {
+    // 41 is less than 255, so it meets add_one's requirement.
+    let answer = add_one(41);
+    println!("41 + 1 = {}", answer);
+}
+
+// Contracts describe proof obligations; they are not runtime checks.
+// A proof-checked build must establish them. Some goals may need extra proofs.
